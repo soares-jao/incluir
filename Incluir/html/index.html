@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa Acessível - UFRB / CETENS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <h2 class="sidebar-title"> Adicionar novo ponto</h2>
+
+        <label for="nome" class="label">Nome do local</label>
+        <input id="nome" type="text" placeholder="Ex: Rampa Bloco 2" />
+
+        <label for="tipo" class="label">Tipo de ponto</label>
+        <select id="tipo">
+          <option>Rampa de acesso</option>
+          <option>Banheiro acessível</option>
+          <option>Estacionamento adaptado</option>
+          <option>Elevador</option>
+          <option>Outro</option>
+        </select>
+
+        <div class="coord-row">
+          <div class="coord">
+            <label for="lat" class="label">Latitude</label>
+            <input id="lat" type="number" step="0.000001" value="-12.2667" />
+          </div>
+          <div class="coord">
+            <label for="lng" class="label">Longitude</label>
+            <input id="lng" type="number" step="0.000001" value="-38.9667" />
+          </div>
+        </div>
+
+        <button id="salvar" class="btn">Salvar ponto</button>
+
+        <p class="hint">Use o mapa para selecionar o local ou edite manualmente as coordenadas.</p>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="main">
+      <header class="header">
+        <h1>Mapa Acessível - UFRB / CETENS</h1>
+        <p class="subtitle">
+          Este mapa mostra pontos de apoio acessível no campus da UFRB - CETENS, em Feira de Santana.
+          Visualize rampas, banheiros adaptados, vagas reservadas e outros locais de apoio.
+        </p>
+      </header>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Coordenadas iniciais do CETENS
+    const initialLat = -12.2667;
+    const initialLng = -38.9667;
+
+    // Inicializa o mapa
+    const map = L.map('map').setView([initialLat, initialLng], 17);
+
+    // Fundo do mapa
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Ícone do marcador com sua paleta (azul + sombra)
+    const pinIcon = L.divIcon({
+      html: `
+        <svg width="30" height="45" viewBox="0 0 30 45" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="15" cy="12" r="10" fill="#0077B6" stroke="#005f8e" stroke-width="2"/>
+          <circle cx="15" cy="12" r="4" fill="#FFD60A"/>
+          <path d="M15 22 L15 44" stroke="#0077B6" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      `,
+      className: '',
+      iconAnchor: [15, 44],
+      popupAnchor: [0, -40]
+    });
+
+    // Marcadores de exemplo
+    const markers = [
+      { lat: -12.2669, lng: -38.9664, title: 'Estacionamento Adaptado' },
+      { lat: -12.2659, lng: -38.9655, title: 'Rampa - Bloco 2' },
+      { lat: -12.2673, lng: -38.9671, title: 'Banheiro Acessível - Bloco 5' }
+    ];
+
+    markers.forEach(m => {
+      L.marker([m.lat, m.lng], { icon: pinIcon }).addTo(map)
+        .bindPopup(`<strong>${m.title}</strong>`);
+    });
+
+    // Função para adicionar marcador novo
+    document.getElementById('salvar').addEventListener('click', () => {
+      const nome = document.getElementById('nome').value || 'Ponto sem nome';
+      const tipo = document.getElementById('tipo').value;
+      const lat = parseFloat(document.getElementById('lat').value);
+      const lng = parseFloat(document.getElementById('lng').value);
+
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        L.marker([lat, lng], { icon: pinIcon }).addTo(map)
+          .bindPopup(`<strong>${nome}</strong><br><em>${tipo}</em>`)
+          .openPopup();
+        map.setView([lat, lng], 18);
+      } else {
+        alert('⚠️ Latitude e longitude inválidas.');
+      }
+    });
+
+    // Clicar no mapa preenche coordenadas
+    map.on('click', e => {
+      document.getElementById('lat').value = e.latlng.lat.toFixed(6);
+      document.getElementById('lng').value = e.latlng.lng.toFixed(6);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro — Incluir</title>
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <div class="background"></div> <!-- Fundo animado -->
+
+  <div class="cadastro-container animate-fade-in">
+    <!-- Logo do app -->
+    <img src="img/incluir_logosf.png" alt="Logo Incluir" class="logo animate-slide-down">
+
+    <h2 class="title animate-slide-up">Crie sua conta</h2>
+
+    <form class="cadastro-form animate-slide-up" action="index.html" method="get">
+      <!-- Informações básicas -->
+      <input type="text" name="nome" placeholder="Nome completo" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="senha" placeholder="Senha" required>
+      <input type="number" name="idade" placeholder="Idade" required>
+
+      <!-- Pergunta sobre deficiência -->
+      <label class="label">Você possui alguma deficiência?</label>
+      <select name="deficiencia" required>
+        <option value="">Selecione</option>
+        <option value="fisica">Física</option>
+        <option value="visual">Visual</option>
+        <option value="auditiva">Auditiva</option>
+        <option value="mental">Intelectual / Mental</option>
+        <option value="multipla">Múltiplas</option>
+        <option value="nenhuma">Nenhuma</option>
+      </select>
+
+      <!-- Pergunta sobre comorbidades -->
+      <label class="label">Você possui alguma comorbidade?</label>
+      <textarea name="comorbidades" placeholder="Ex: diabetes, hipertensão..." rows="3"></textarea>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <div class="login-links animate-fade-in">
+      <span>Já tem conta? <a href="login.html">Faça login</a></span>
+    </div>
+  </div>
+</body>
+</html>
